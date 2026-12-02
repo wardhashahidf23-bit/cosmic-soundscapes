@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore planetary and cosmic science through immersive ambient soundscapes.">
+  <title>Cosmic Soundscapes — Hear the Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> COSMIC <b>SOUNDSCAPES</b></a>
+    <a class="top-link" href="#explore">Explore objects <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse-dot"></span> SCIENCE MEETS SONIFICATION</div>
+      <h1>Hear the <span>universe.</span></h1>
+      <p class="hero-copy">Turn the hidden characteristics of planets and extreme cosmic objects into immersive ambient soundscapes.</p>
+      <a class="scroll-cue" href="#explore">BEGIN EXPLORING <span>↓</span></a>
+      <div class="orbit-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="planet-glow"></div><div class="hero-planet"></div>
+        <span class="orbit-speck speck-a"></span><span class="orbit-speck speck-b"></span>
+      </div>
+    </section>
+
+    <section class="explore-section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE CELESTIAL COLLECTION</div><h2>Choose your <span>world.</span></h2></div>
+        <p>Select an object to reveal its data<br>and compose its soundscape.</p>
+      </div>
+
+      <div class="object-layout">
+        <aside class="object-list" aria-label="Astronomical objects">
+          {% for name, info in details.items() %}
+          <button class="object-option {% if loop.first %}selected{% endif %}" data-object="{{ name }}">
+            <span class="object-symbol {{ name|lower|replace(' ', '-') }}"></span>
+            <span class="object-name">{{ name }}</span>
+            <span class="option-arrow">↗</span>
+          </button>
+          {% endfor %}
+        </aside>
+
+        <section class="detail-panel">
+          <div class="detail-top">
+            <div>
+              <div class="eyebrow" id="object-kind">{{ details['Mercury'].kind }}</div>
+              <h3 id="object-title">Mercury</h3>
+              <p id="object-note">{{ details['Mercury'].note }}</p>
+            </div>
+            <div class="planet-visual" id="planet-visual"><div class="planet-sphere"></div><div class="planet-ring"></div></div>
+          </div>
+
+          <div class="data-heading"><span>SCIENTIFIC CHARACTERISTICS</span><span class="data-tag">SONIFICATION INPUTS</span></div>
+          <div class="characteristics" id="characteristics">
+            {% for label, value in details['Mercury'].characteristics %}
+            <div class="characteristic"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+            {% endfor %}
+          </div>
+
+          <div class="mapping-note"><span class="mapping-icon">⌁</span><span><b>How to hear it</b><br><span id="mapping-text">Composition shapes texture, pressure shapes density, temperature shapes pitch, rotation shapes pulses and magnetism shapes harmonics.</span></span></div>
+
+          <div class="player">
+            <div class="player-top"><div><div class="eyebrow">COSMIC AUDIO TRANSMISSION</div><strong id="track-title">Mercury · Ambient study</strong></div><span class="live-label"><i></i> READY</span></div>
+            <canvas id="waveform" height="72"></canvas>
+            <div class="player-controls">
+              <button id="play-button" class="play-button"><span id="play-icon">▶</span><span id="play-label">Generate & play</span></button>
+              <button id="stop-button" class="stop-button" disabled>■ Stop</button>
+              <span class="duration-label">~32 SEC</span>
+            </div>
+            <div class="status" id="status" role="status">Select an object, then generate its soundscape.</div>
+            <audio id="audio-player" preload="none"></audio>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="eyebrow">FROM DATA TO SOUND</div><h2>Science, <span>translated.</span></h2>
+      <div class="mapping-grid">
+        <article><span>01 / TEXTURE</span><h4>Composition</h4><p>Atmospheric ingredients influence the balance of airy, neutral and darker noise textures.</p></article>
+        <article><span>02 / DENSITY</span><h4>Pressure</h4><p>Pressure changes filtering and perceived density. Unknown values stay explicitly unknown.</p></article>
+        <article><span>03 / PITCH</span><h4>Temperature</h4><p>Temperature is mapped to a brighter or deeper tonal layer.</p></article>
+        <article><span>04 / RHYTHM</span><h4>Rotation & spin</h4><p>Rotation or spin controls the pace of repeating modulation.</p></article>
+        <article><span>05 / HARMONICS</span><h4>Magnetism & jets</h4><p>Magnetic field or jet activity influences harmonic intensity.</p></article>
+      </div>
+      <p class="disclaimer">These are artistic sonification mappings, not literal recordings of sound in space. Measurements are approximate; example white dwarf and black hole parameters are illustrative.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">✦</span> COSMIC <b>SOUNDSCAPES</b></a><p>Inspired by astronomy. Experienced through sound.</p><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA Planetary Fact Sheet ↗</a></footer>
+  <script>window.COSMIC_DATA = {{ details|tojson }};</script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
